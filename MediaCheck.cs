@@ -689,6 +689,18 @@ namespace MediaCheck {
                     return 0;
                 } catch (Exception ex) { Console.Error.WriteLine(ex); return 1; }
             }
+            if ((args.Length == 1 || args.Length == 2) && args[0] == "--preview-settings") {
+                // Shows the real settings dialog for N seconds (default 4), e.g. for a screenshot.
+                Application.EnableVisualStyles();
+                AppSettings.Current = new AppSettings { Language = "de" };
+                using (var dialog = new SettingsDialog()) {
+                    dialog.Show();
+                    var hold = DateTime.Now.AddSeconds(args.Length == 2 ? int.Parse(args[1]) : 4);
+                    while (DateTime.Now < hold) { Application.DoEvents(); Thread.Sleep(20); }
+                    dialog.Close();
+                }
+                return 0;
+            }
             if (args.Length == 1 && args[0] == "--self-test-settings-ui") {
                 Application.EnableVisualStyles();
                 var original = AppSettings.Current;
@@ -788,11 +800,13 @@ namespace MediaCheck {
                 }
                 return result;
             }
-            if (args.Length == 2 && args[0] == "--preview-popup") {
+            if ((args.Length == 2 || args.Length == 3) && args[0] == "--preview-popup") {
                 Application.EnableVisualStyles();
                 using (var popup = new Notification(Texts.Get("Popup.ExactTitle"), "✓ Alien (2018)\n≈ Alien - Das unheimliche Wesen aus einer fremden Welt (1979)\n≈ Alien - Die Saat des Grauens kehrt zurück (1980)\n≈ Alien - Die Wiedergeburt (1997)\n\n" + Texts.Get("Popup.MoreHits", "count", "44"), true))
                 {
                     popup.Show(); Application.DoEvents();
+                    // Optional third argument: keep the popup on screen for N seconds, e.g. for a real screenshot.
+                    if (args.Length == 3) { popup.KeepOpen = true; popup.UpdateLifetime(); var hold = DateTime.Now.AddSeconds(int.Parse(args[2])); while (DateTime.Now < hold) { Application.DoEvents(); Thread.Sleep(20); } }
                     using (var bitmap = new Bitmap(popup.Width, popup.Height)) {
                         popup.DrawToBitmap(bitmap, new Rectangle(Point.Empty, popup.Size));
                         bitmap.Save(args[1], System.Drawing.Imaging.ImageFormat.Png);

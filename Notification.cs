@@ -1095,9 +1095,11 @@ namespace MediaCheck {
         // Windows 11: rounded corners with a matching rounded border. Older systems keep the square border.
         [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr window, int attribute, ref int value, int size);
         bool roundedCorners;
+        DropShadow shadow;
         internal bool RoundedCorners { get { return roundedCorners; } }
         protected override void OnHandleCreated(EventArgs e) {
             base.OnHandleCreated(e);
+            if (shadow == null) shadow = new DropShadow(this, 12, 4, 0.45, 8);
             roundedCorners = false;
             try {
                 int round = 2; // DWMWCP_ROUND
@@ -1113,6 +1115,7 @@ namespace MediaCheck {
         }
         protected override void Dispose(bool disposing) {
             if (disposing) ClearWheelTarget();
+            if (disposing && shadow != null) shadow.Dispose();
             if (disposing) { lifetime.Dispose(); fadeTimer.Dispose(); }
             base.Dispose(disposing);
             if (disposing && brandImage != null) brandImage.Dispose();
