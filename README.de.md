@@ -131,6 +131,14 @@ Weitere nützliche Modi sind `--self-test-settings-ui` und `--self-test-locked-e
 - **Ein bestimmter Titel wird nicht gefunden:** Die versteckte `last-selection.txt` zeigt, welchen Text der Browser tatsächlich geliefert hat.
 - **Unerwartetes Verhalten bei der Auswahl:** Firefox und Edge werden unterstützt; UI Automation und die Struktur der Browserseite können die Erkennung beeinflussen.
 
+## Unterstützen
+
+Wenn dir MediaCheck Zeit spart, kannst du mir ein Bier spendieren: [☕ Buy me a beer auf Ko-fi](https://ko-fi.com/cl4wndy)
+
+## Lizenz
+
+MediaCheck steht unter der [MIT-Lizenz](LICENSE).
+
 ## Mitwirkende
 
 **Dennis D. (2026)**
