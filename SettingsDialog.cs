@@ -344,13 +344,13 @@ namespace MediaCheck {
             var logo = new Notification.SmoothLogo { Image = headerImage, Size = new Size(52, 52), Margin = new Padding(0, 0, 16, 0), BackColor = header.BackColor };
             var brandText = Paused(new FlowLayoutPanel { AutoSize = true, FlowDirection = FlowDirection.TopDown, WrapContents = false, Margin = Padding.Empty });
             var brandTitle = new FlushTitle { Text = translate("Application.Name"), Font = new Font("Segoe UI", 19, FontStyle.Bold), ForeColor = Color.FromArgb(24, 40, 63), AutoSize = true, Margin = Padding.Empty };
-            var brandSubtitle = new Label { Text = "v" + Program.Version + "  ·  SHODAN · HAL 9000 · Cl4W (2026)", ForeColor = Color.FromArgb(100, 115, 133), AutoSize = true, Margin = new Padding(0, 1, 0, 0) };
+            var brandSubtitle = new Label { Text = "v" + Program.Version + "  ·  Dennis D. (2026)", ForeColor = Color.FromArgb(100, 115, 133), AutoSize = true, Margin = new Padding(0, 1, 0, 0) };
             brandText.Controls.Add(brandTitle); brandText.Controls.Add(brandSubtitle);
             header.Controls.Add(logo, 0, 0); header.Controls.Add(brandText, 1, 0);
             var root = Paused(new TableLayoutPanel { AutoSize = true, ColumnCount = 1, RowCount = 2, Dock = DockStyle.Fill, Margin = Padding.Empty });
             root.Controls.Add(header, 0, 0); root.Controls.Add(layout, 0, 1);
             Controls.Add(root); AcceptButton = save; CancelButton = cancel;
-            TextChanged += delegate { brandSubtitle.Text = "v" + Program.Version + "  ·  SHODAN · HAL 9000 · Cl4W (2026)"; };
+            TextChanged += delegate { brandSubtitle.Text = "v" + Program.Version + "  ·  Dennis D. (2026)"; };
             FormClosed += delegate { headerImage.Dispose(); };
             if (firstRun) {
                 StartPosition = FormStartPosition.Manual;
