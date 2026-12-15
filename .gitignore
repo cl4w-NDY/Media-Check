@@ -1,0 +1,15 @@
+﻿# Lokale Einstellungen und persönliche Daten
+settings.ini
+probe-log.txt
+last-selection.txt
+data/
+
+# Build-Ergebnisse und Testausgaben
+MediaCheck.exe
+*.exe
+*.pdb
+settings-de.png
+settings-en.png
+setup-guide-de.png
+setup-guide-en.png
+*.zip

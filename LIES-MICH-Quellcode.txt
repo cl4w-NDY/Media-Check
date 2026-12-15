@@ -1,0 +1,7 @@
+﻿MediaCheck - AKTUELLER QUELLCODE. Bitte nicht loeschen.
+
+Dieser Ordner ist der einzige Ort mit dem Quellstand. Die Release-ZIPs enthalten nur EXE und Changelog.
+Bauen:   .\build.ps1
+Pruefen: .\MediaCheck.exe --self-test   und   .\MediaCheck.exe --self-test-settings-ui
+Stand am 13.11.2026: aus v1.0 + Probe-Log-Patch neu aufgebaut, Methoden-identisch mit der veroeffentlichten 1.0.6-EXE.
+Die Ausgangspakete liegen daneben im Ordner MediaCheck-Ausgangspakete.
