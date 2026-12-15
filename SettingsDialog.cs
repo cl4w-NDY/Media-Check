@@ -9,6 +9,15 @@ namespace MediaCheck {
         readonly ComboBox language = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 200 };
         readonly TextBox directory = new TextBox { Width = 400 };
         internal AppSettings Saved;
+        DropShadow shadow;
+        protected override void OnHandleCreated(EventArgs e) {
+            base.OnHandleCreated(e);
+            if (shadow == null) shadow = new DropShadow(this, 12, 4, 0.40, 2);
+        }
+        protected override void Dispose(bool disposing) {
+            if (disposing && shadow != null) shadow.Dispose();
+            base.Dispose(disposing);
+        }
         internal Func<AppSettings, Task> ApplySettings;
         internal Func<Task> RefreshDatabase;
         internal Action<AppSettings> PreviewSettings;
