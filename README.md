@@ -131,6 +131,14 @@ Other useful modes are `--self-test-settings-ui` and `--self-test-locked-exit`. 
 - **A specific title is missed:** inspect the hidden `last-selection.txt` to see which text the browser actually provided.
 - **Unexpected selection behavior:** Firefox and Edge are supported; UI Automation availability and browser page structure can affect detection.
 
+## Support
+
+If MediaCheck saves you time, you can buy me a beer: [☕ Buy me a beer on Ko-fi](https://ko-fi.com/cl4wndy)
+
+## License
+
+MediaCheck is released under the [MIT License](LICENSE).
+
 ## Credits
 
 **Dennis D. (2026)**
