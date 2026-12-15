@@ -133,6 +133,6 @@ Other useful modes are `--self-test-settings-ui` and `--self-test-locked-exit`. 
 
 ## Credits
 
-**Cl4W · SHODAN (2026)**
+**Dennis D. (2026)**
 
 Built together through iterative Vibe Coding, desktop testing and a considerable amount of pixel-level fine-tuning. tinyMediaManager is a separate project and remains the source of the library data.

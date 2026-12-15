@@ -133,6 +133,6 @@ Weitere nützliche Modi sind `--self-test-settings-ui` und `--self-test-locked-e
 
 ## Mitwirkende
 
-**Cl4W · SHODAN (2026)**
+**Dennis D. (2026)**
 
 Gemeinsam entwickelt durch iteratives Vibe Coding, Desktop-Tests und eine beachtliche Menge Pixel-Feinschliff. tinyMediaManager ist ein eigenständiges Projekt und bleibt die Quelle der Bibliotheksdaten.
