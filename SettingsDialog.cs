@@ -12,7 +12,7 @@ namespace MediaCheck {
         DropShadow shadow;
         protected override void OnHandleCreated(EventArgs e) {
             base.OnHandleCreated(e);
-            if (shadow == null) shadow = new DropShadow(this, 12, 4, 0.40, 2);
+            if (shadow == null) shadow = new DropShadow(this, 10, 3, 0.25, 2);
         }
         protected override void Dispose(bool disposing) {
             if (disposing && shadow != null) shadow.Dispose();
