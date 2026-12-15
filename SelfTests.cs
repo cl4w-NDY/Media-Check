@@ -560,7 +560,7 @@ namespace MediaCheck {
                     check(Regex.Matches(probeText, @"(?m)^=== ").Count == 100, "probe log keeps exactly 100 entries");
                     check(!probeText.Contains("candidate 1: entry 3\r\n") && probeText.Contains("candidate 1: entry 4\r\n") && probeText.Contains("candidate 1: entry 103"), "probe log drops oldest entries first");
                 } finally { if (File.Exists(probeLogPath)) File.Delete(probeLogPath); }
-                check(Version == "1.0.25", "assembly version");
+                check(Version == "1.0.26", "assembly version");
                 var seriesPrefixHit = new MediaHit { Media = new Movie { Kind = "E", SeriesTitle = "The Office (US)", Title = "Das Boot" } };
                 using (var seriesPrefixPopup = new Notification("Test", new[] { "  └─ The Office (US) · S09E06 · Das Boot · (2012)" }, "", null, new[] { seriesPrefixHit })) {
                     var prefixBox = seriesPrefixPopup.Controls.OfType<RichTextBox>().First();
