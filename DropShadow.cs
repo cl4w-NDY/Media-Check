@@ -27,16 +27,30 @@ namespace MediaCheck {
             Sync();
         }
 
+        Point lastLocation;
+        Size lastSize = Size.Empty;
+        int lastOpacity = -1;
+
         void Sync() {
             if (disposed || target.IsDisposed) { Dispose(); return; }
             bool visible = target.Visible && target.WindowState != FormWindowState.Minimized;
             if (!visible) { if (window.Visible) window.Hide(); return; }
-            if (bitmap == null || contentSize != target.Size) Render(target.Size);
-            window.TopMost = target.TopMost;
-            Push(new Point(target.Left - margin, target.Top - margin + offsetY), (byte)Math.Max(0, Math.Min(255, (int)Math.Round(255 * target.Opacity))));
-            if (!window.Visible) window.Show();
-            // Keep the shadow directly behind the target in the Z order.
-            ShadowWindow.SetWindowPos(window.Handle, target.Handle, 0, 0, 0, 0, ShadowWindow.NoMove | ShadowWindow.NoSize | ShadowWindow.NoActivate);
+            Size size = target.Size;
+            int opacity = Math.Max(0, Math.Min(255, (int)Math.Round(255 * target.Opacity)));
+            Point location = new Point(target.Left - margin, target.Top - margin + offsetY);
+            // Touch the window only when something changed. Redrawing and re-stacking every tick caused the flicker.
+            bool changed = !window.Visible || size != lastSize || location != lastLocation || opacity != lastOpacity;
+            if (!changed) return;
+            if (bitmap == null || contentSize != size) Render(size);
+            lastSize = size; lastLocation = location; lastOpacity = opacity;
+            bool wasVisible = window.Visible;
+            Push(location, (byte)opacity);
+            if (!wasVisible) window.Show();
+            // Stack the shadow directly behind the target, but only when it appears or the topmost state changes.
+            if (!wasVisible || window.TopMost != target.TopMost) {
+                window.TopMost = target.TopMost;
+                ShadowWindow.SetWindowPos(window.Handle, target.Handle, 0, 0, 0, 0, ShadowWindow.NoMove | ShadowWindow.NoSize | ShadowWindow.NoActivate);
+            }
         }
 
         void Render(Size size) {
